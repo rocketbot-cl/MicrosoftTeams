@@ -8,7 +8,7 @@
 
 *Read this in other languages: [English](Manual_MicrosoftTeams.md), [Português](Manual_MicrosoftTeams.pr.md), [Español](Manual_MicrosoftTeams.es.md)*
   
-![banner](imgs/Modulo_Teams.jpg)
+![banner](imgs/Banner_MicrosoftTeams.jpg)
 ## Como instalar este módulo
   
 Para instalar o módulo no Rocketbot Studio, pode ser feito de duas formas:
@@ -55,6 +55,7 @@ Defina as credenciais para ter a API disponível
 |tenant|Identificador do tenant ao qual você deseja se conectar|tenant|
 |Resultado|Variável para armazenar resultado. Se a conexão for bem sucedida retornará True, caso contrário será False|connection|
 |session|Variável para armazenar o identificador da sessão. Use caso você queira se conectar a mais de uma conta ao mesmo tempo|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Criar Time
   
@@ -66,6 +67,7 @@ Criar um novo time
 |Visibilidade|Visibilidade Pública ou Privada|Public|
 |Resultado|Variável para armazenar resultado. Se a tarefa for bem sucedida, retornará True, caso contrário, retornará False|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Listar Equipes
   
@@ -74,6 +76,7 @@ Listar equipes a que pertence
 | --- | --- | --- |
 |Resultado|Variável onde o resultado da consulta será salvo|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Obter detalhes de uma equipe
   
@@ -83,6 +86,7 @@ Obter detalhes de uma equipe específica
 |ID da Equipe|ID da Equipe|Team ID|
 |Resultado|Nome da variável onde o resultado será guardado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Excluir um time
   
@@ -92,6 +96,7 @@ Excluir um time específico
 |ID da Equipe|ID da Equipe|ID Team|
 |Resultado|Nome da variável onde o resultado será guardado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Listar Membros
   
@@ -101,6 +106,7 @@ Listar Membros de uma equipe específica
 |ID da Equipe|ID da Equipe|ID Team|
 |Resultado|Nome da variável onde o resultado será guardado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Adicionar Membro
   
@@ -112,6 +118,7 @@ Adicionar Membro de uma equipe específica
 |e-mail do usuário|Endereço de e-mail do usuário|test@test.com|
 |Resultado|Nome da variável onde o resultado será guardado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Remover membro
   
@@ -122,6 +129,7 @@ Remover membro de um time específico
 |ID do usuário|ID do usuário|User ID|
 |Resultado|Nome da variável onde o resultado será guardado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Listar canais
   
@@ -134,6 +142,7 @@ Listar canais dentro de uma equipe
 |Quantia|Número de itens a serem obtidos. Ele retornará os principais itens da consulta|10|
 |Resultado|Nome da variável para salvar o resultado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Obter detalhes de um canal
   
@@ -144,6 +153,7 @@ Obter detalhes de um canal específico
 |ID do canal|ID do canal.|Channel ID|
 |Resultado|Nome da variável para salvar o resultado|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Criar um canal
   
@@ -155,6 +165,7 @@ Criar um novo canal em uma equipe
 |Descrição (Opcional)||Description (Optional)|
 |Resultado|Variável para armazenar resultado. Se a tarefa for bem sucedida, retornará True, caso contrário, retornará False|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Excluir um canal
   
@@ -165,6 +176,7 @@ Excluir um canal em uma equipe
 |ID do canal|ID do canal.|channel id|
 |Resultado|Variável para armazenar resultado. Se a tarefa for bem sucedida, retornará True, caso contrário, retornará False|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Listar mensagens
   
@@ -175,6 +187,7 @@ Listar mensagens em um canal
 |ID do canal||15ZLM4OKQTAC3M7UDDR5DBUKPA4U8ULNXW|
 |Resultado|Variável para armazenar resultado. Se a tarefa for bem sucedida, retornará True, caso contrário, retornará False|res|
 |session||session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Obter detalhes de uma mensagem
   
@@ -186,6 +199,7 @@ Obter detalhes de uma mensagem específica em um canal
 |ID da Mensagem|ID da Mensagem|id|
 |Resultado|Variável para armazenar resultado. Se a tarefa for bem sucedida, retornará True, caso contrário, retornará False|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Enviar uma mensagem
   
@@ -199,3 +213,4 @@ Enviar uma mensagem para um canal
 |Arquivo anexo|Caminho do arquivo a ser anexado|C:\User\Desktop\test.png|
 |Resultado|Variável para armazenar resultado. Se a tarefa for bem sucedida, retornará True, caso contrário, retornará False|res|
 |session|ID da sessão|session|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|

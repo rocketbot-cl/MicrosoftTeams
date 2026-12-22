@@ -51,6 +51,9 @@ try:
 except NameError:
     mod_Teams_session = {}
 
+for teams_client in mod_Teams_session.values():
+    teams_client.timeout_opcional = GetParams("timeout_opcional")
+
 
 if module == "setCredentials":
     client_secret = GetParams("client_secret")
@@ -69,7 +72,8 @@ if module == "setCredentials":
     path_credentials = base_path + "modules" + os.sep + "MicrosoftTeams" + os.sep + credentials_filename
 
     mod_Teams_session[session] = MicrosoftTeams(client_id=client_id, client_secret=client_secret, tenant=tenant, redirect_uri=redirect_uri,
-                                                path_credentials=path_credentials)
+                                                path_credentials=path_credentials,
+                                                timeout_opcional=GetParams("timeout_opcional"))
 
     try:
         try:

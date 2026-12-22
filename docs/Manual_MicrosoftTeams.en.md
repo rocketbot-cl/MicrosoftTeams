@@ -8,7 +8,7 @@ This module allows you to connect to the Microsoft Teams API to create and manag
 
 *Read this in other languages: [English](Manual_MicrosoftTeams.md), [Português](Manual_MicrosoftTeams.pr.md), [Español](Manual_MicrosoftTeams.es.md)*
   
-![banner](imgs/Modulo_Teams.jpg)
+![banner](imgs/Banner_MicrosoftTeams.jpg)
 ## How to install this module
   
 To install the module in Rocketbot Studio, it can be done in two ways:
@@ -55,6 +55,7 @@ Set credentials to make available the API
 |tenant|Tenant identifier to which you want to connect|tenant|
 |Result|Variable to store result. If the connection is successful, it will return True, otherwise it will return False|connection|
 |session|Variable to store the session identifier. Use in case you want to connect to more than one account at the same time|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Create Team
   
@@ -66,6 +67,7 @@ Create a new team
 |Visibility|Visibility Public or Private|Public|
 |Result|Variable to store result. If the task is successful, it will return True, otherwise it will return False|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### List Teams
   
@@ -74,6 +76,7 @@ list Joined Teams
 | --- | --- | --- |
 |Result|Variable where the query result will be saved|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Get Team Details
   
@@ -83,6 +86,7 @@ Get details of a specific team
 |Identificador de equipo|Team ID|Team ID|
 |Result|Variable name where the result will be saved|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Delete Team
   
@@ -92,6 +96,7 @@ Delete a specific team
 |Identificador de equipo|Team ID|ID Team|
 |Result|Variable name where the result will be saved|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### List Members
   
@@ -101,6 +106,7 @@ List Members of a specific team
 |Identificador de equipo|Team ID|ID Team|
 |Result|Variable name where the result will be saved|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Add Member
   
@@ -112,6 +118,7 @@ Add Member of a specific team
 |User's email address|User's email address|test@test.com|
 |Result|Variable name where the result will be saved|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Remove Member
   
@@ -122,6 +129,7 @@ Remove member of a specific team
 |User ID|User ID|User ID|
 |Result|Variable name where the result will be saved|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### list Channels
   
@@ -134,6 +142,7 @@ List channels within a team
 |Quantity|Number of items to obtain. It will return the top items of the query|10|
 |Result|Variable name to save the result|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Get Channel Details
   
@@ -144,6 +153,7 @@ Get details of a specific channel
 |Channel ID|Channel ID.|Channel ID|
 |Result|Variable name to save the result|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Create Channel
   
@@ -155,6 +165,7 @@ Create a new channel in a team
 |Description (Optional)||Description (Optional)|
 |Result|Variable to store result. If the task is successful, it will return True, otherwise it will return False|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Delete Channel
   
@@ -165,6 +176,7 @@ Delete a channel from a team
 |Channel ID|Channel ID.|channel id|
 |Result|Variable to store result. If the task is successful, it will return True, otherwise it will return False|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### list Messages
   
@@ -175,6 +187,7 @@ List messages in a channel
 |Channel ID||15ZLM4OKQTAC3M7UDDR5DBUKPA4U8ULNXW|
 |Result|Variable to store result. If the task is successful, it will return True, otherwise it will return False|res|
 |session||session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Get Message Details
   
@@ -186,6 +199,7 @@ Get details of a specific message in a channel
 |Message ID|Message ID|id|
 |Result|Variable to store result. If the task is successful, it will return True, otherwise it will return False|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Send Channel Message
   
@@ -199,3 +213,4 @@ Send a message to a channel
 |Attached File|Path of the file that we want to attach|C:\User\Desktop\test.png|
 |Result|Variable to store result. If the task is successful, it will return True, otherwise it will return False|res|
 |session|Session ID|session|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|

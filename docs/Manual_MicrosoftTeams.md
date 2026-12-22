@@ -8,7 +8,7 @@ Este módulo permite conectarse a la API de Microsoft Teams crear y administrar 
 
 *Read this in other languages: [English](Manual_MicrosoftTeams.md), [Português](Manual_MicrosoftTeams.pr.md), [Español](Manual_MicrosoftTeams.es.md)*
   
-![banner](imgs/Modulo_Teams.jpg)
+![banner](imgs/Banner_MicrosoftTeams.jpg)
 ## Como instalar este módulo
   
 Para instalar el módulo en Rocketbot Studio, se puede hacer de dos formas:
@@ -56,6 +56,7 @@ Establece las credenciales para tener disponible la API
 |tenant|Identificador del tenant al que se desea conectar|tenant|
 |Resultado|Variable para guardar resultado. Si la conexion es exitosa retornara True, caso contrario sera False|connection|
 |session|Variable para guardar el identificador de sesión. Utilizar en caso de que desee conectarse a más de una cuenta de forma simultánea|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Crear Equipo
   
@@ -67,6 +68,7 @@ Crea un nuevo equipo
 |Visibilidad|Visibilidad Public o Private|Public|
 |Resultado|Variable para guardar resultado. Si la operacion es exitosa retornara True, caso contrario sera False|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Listar Equipos
   
@@ -75,6 +77,7 @@ Listar equipos a los que pertenece
 | --- | --- | --- |
 |Resultado|Variable donde se guardará el resultado de la consulta|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener detalles de un equipo
   
@@ -84,6 +87,7 @@ Obtener detalles de un equipo específico
 |Team ID|Identificador de equipo|Team ID|
 |Resultado|Nombre de variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Eliminar equipo
   
@@ -93,6 +97,7 @@ Elimina un equipo específico
 |Team ID|Identificador de equipo|ID Team|
 |Resultado|Nombre de variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Listar miembros
   
@@ -102,6 +107,7 @@ Lista miembros de un equipo específico
 |Team ID|Identificador de equipo|ID Team|
 |Resultado|Nombre de variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Añadir miembro
   
@@ -113,6 +119,7 @@ Añadir miembro a un equipo
 |Correo del usuario|Correo del usuario|test@test.com|
 |Resultado|Nombre de variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Eliminar miembro
   
@@ -123,6 +130,7 @@ Eliminar miembro de un equipo
 |User ID|Identificador de usuario|User ID|
 |Resultado|Nombre de variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Listar canales
   
@@ -135,6 +143,7 @@ Listar canales dentro de un equipo
 |Cantidad|Cantidad de items a obtener. Devolvera el top de items de la consulta.|10|
 |Resultado|Nombre de la variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener detalles de un canal
   
@@ -145,6 +154,7 @@ Obtener detalles de un canal específico
 |ID del canal|ID del canal.|Channel ID|
 |Resultado|Nombre de la variable donde se guardará el resultado|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Crear Canal
   
@@ -156,6 +166,7 @@ Crear un nuevo canal en un equipo
 |Descripcion (Opcional)||Description (Optional)|
 |Resultado|Variable para guardar resultado. Si la operacion es exitosa retornara True, caso contrario sera False|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Subir archivo
   
@@ -166,6 +177,7 @@ Eliminar un canal de un equipo
 |ID del canal|ID del canal.|channel id|
 |Resultado|Variable para guardar resultado. Si la operacion es exitosa retornara True, caso contrario sera False|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Listar mensajes
   
@@ -176,6 +188,7 @@ Listar mensajes en un canal
 |ID del canal||15ZLM4OKQTAC3M7UDDR5DBUKPA4U8ULNXW|
 |Resultado|Variable para guardar resultado. Si la operacion es exitosa retornara True, caso contraria sera False|res|
 |session||session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Obtener detalles de un mensaje
   
@@ -187,6 +200,7 @@ Obtener detalles de un mensaje específico en un canal
 |ID del Mensaje|ID del Mensaje|id|
 |Resultado|Variable para guardar resultado. Si la operacion es exitosa retornara True, caso contrario sera False|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|
 
 ### Enviar un mensaje
   
@@ -200,3 +214,4 @@ Enviar un mensaje a un canal
 |Archivo Adjunto|Ruta del archivo que se desea adjuntar|C:\User\Desktop\test.png|
 |Resultado|Variable para guardar resultado. Si la operacion es exitosa retornara True, caso contrario sera False|res|
 |session|Identificador de sesión|session|
+|Timeout opcional (segundos)|Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.|segundos|

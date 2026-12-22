@@ -1,4 +1,36 @@
+import math
 import requests
+
+
+def request(method, url, timeout=None, **kwargs):
+    DEFAULT_CONNECT_TIMEOUT = 30
+    DEFAULT_READ_TIMEOUT = 300
+    GET_READ_TIMEOUT = 60
+
+    if timeout in (None, ""):
+        timeout = (DEFAULT_CONNECT_TIMEOUT,
+                   GET_READ_TIMEOUT if method.upper() == "GET" else DEFAULT_READ_TIMEOUT)
+    else:
+        message = "El timeout debe ser un número finito mayor que 0 segundos."
+        try:
+            values = timeout if isinstance(timeout, (tuple, list)) else (timeout, timeout)
+            if len(values) != 2:
+                raise ValueError
+            timeout = tuple(float(value) for value in values)
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError(message)
+        if not all(math.isfinite(value) and value > 0 for value in timeout):
+            raise ValueError(message)
+
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Server did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as error:
+        raise Exception(f"Connection error: {error}")
+    
 import json
 import base64
 import mimetypes
@@ -7,7 +39,8 @@ import mimetypes
 import os
 
 class MicrosoftTeams:
-    def __init__(self, *, client_id, client_secret, tenant, redirect_uri, path_credentials):
+    def __init__(self, *, client_id, client_secret, tenant, redirect_uri, path_credentials,
+                 timeout_opcional=None):
         self.client_id = client_id
         self.client_secret = client_secret
         # Default scope for common Teams operations. Adjust as needed based on required permissions.
@@ -21,6 +54,10 @@ class MicrosoftTeams:
         self.access_token = None
         self.refresh_token = None
         self.path_credentials = path_credentials
+        self.timeout_opcional = timeout_opcional
+
+    def _request(self, method, url, **kwargs):
+        return request(method, url, timeout=self.timeout_opcional, **kwargs)
 
     def get_token(self, auth_code_or_refresh_token, grant_type):
         """ Get the access_token or refresh_token.
@@ -41,7 +78,7 @@ class MicrosoftTeams:
         """
         #print("aqui")
         url, params = self.build_request(auth_code_or_refresh_token, grant_type)
-        response = requests.post(url, data=params)
+        response = self._request('POST', url, data=params)
         #print("REQUEST PARAMS:", params)
         #print("RESPONSE CODE:", response.status_code)
         #print("RESPONSE BODY:", response.text)
@@ -120,7 +157,7 @@ class MicrosoftTeams:
         url = f"https://graph.microsoft.com/v1.0/{url_suffix}"
 
         try:
-            response = requests.request(method, url, headers=headers, json=json_data, params=params)
+            response = self._request(method, url, headers=headers, json=json_data, params=params)
             response.raise_for_status() # Raise HTTPError for bad responses (4xx or 5xx)
             # Some requests (like DELETE, or async ops) might not return JSON
             if response.status_code == 204: # No Content
@@ -251,7 +288,7 @@ class MicrosoftTeams:
             next_link = response['@odata.nextLink']
             # Need to make a full URL request for nextLink
             try:
-                next_response = requests.get(next_link, headers={'Authorization': 'Bearer ' + self.access_token, 'Content-Type': 'application/json'})
+                next_response = self._request('GET', next_link, headers={'Authorization': 'Bearer ' + self.access_token, 'Content-Type': 'application/json'})
                 next_response.raise_for_status()
                 response = next_response.json()
                 all_channels.extend(response.get('value', []))
@@ -300,7 +337,7 @@ class MicrosoftTeams:
         while '@odata.nextLink' in response:
              next_link = response['@odata.nextLink']
              try:
-                 next_response = requests.get(next_link, headers={'Authorization': 'Bearer ' + self.access_token, 'Content-Type': 'application/json'})
+                 next_response = self._request('GET', next_link, headers={'Authorization': 'Bearer ' + self.access_token, 'Content-Type': 'application/json'})
                  next_response.raise_for_status()
                  response = next_response.json()
                  all_messages.extend(response.get('value', []))
